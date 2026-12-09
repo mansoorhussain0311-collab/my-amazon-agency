@@ -19,7 +19,7 @@ dialog{background:var(--navy);color:var(--ivory);border:0;padding:6vw}
 #menu nav a{display:block;font:clamp(1.8rem,5vh,3.2rem)/1.35 var(--serif);text-decoration:none}
 #menu nav a:hover{color:var(--orange)}
 .social a,.footer-social-links a{font-size:1.4rem;margin-right:1.2rem}
-#scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
+#scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;}
 main{position:relative}
 section{padding:7rem 6vw}
 .light{background:var(--ivory);color:var(--navy)}
@@ -71,3 +71,34 @@ figure h3{font-size:2rem;margin:1rem 0 .4rem}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 @media(max-width:800px){.split{grid-template-columns:1fr}.s-card{grid-template-columns:1fr}section{padding:5rem 6vw}.stage{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Animation ki jagah */
+.hero{justify-content:center}
+.anim{position:absolute;right:3vw;top:20%;width:44vw;height:62%}
+input,select{font-size:16px}
+@media(min-width:801px){.hero h1{max-width:min(13ch,48vw)}.hero .lead{max-width:44vw}}
+/* Mobile */
+@media(max-width:800px){
+header{padding:.6rem 5vw}
+.brand img{width:36px;height:36px}
+header .btn{padding:.4rem 1.1rem}
+section{padding:4rem 5vw}
+h1{font-size:clamp(2.6rem,13vw,4.5rem)}
+h2{font-size:clamp(2.2rem,11vw,3.5rem);margin-bottom:1.2rem}
+.lead{font-size:1.05rem}
+.hero,.stage{min-height:100vh;min-height:100svh;justify-content:flex-start;padding-top:5.5rem;padding-bottom:1.5rem}
+.stage h2{max-width:none}
+.stage p{max-width:100%}
+.anim{position:static;width:100%;flex:1;min-height:240px;margin-top:1rem}
+.btn{text-align:center}
+.s-card{gap:.4rem;padding:1.3rem 0}
+.s-card:hover{padding-inline:.8rem}
+.split{gap:2rem}
+.team{justify-content:center}
+.main-footer{padding:3rem 5vw 1.5rem}
+}
+/* Har screen par: heading, us ke neeche animation */
+.hero,.stage{min-height:100vh;min-height:100svh;justify-content:flex-start;padding-top:6rem;padding-bottom:2rem}
+.hero .anim,.stage .anim{position:static;flex:none;width:min(620px,100%);height:42vh;height:42svh;min-height:220px;margin:.5rem 0 1rem}
+.hero h1{max-width:13ch}
+.hero .anim{height:34vh;height:34svh}
+.hero .lead{max-width:46rem}
