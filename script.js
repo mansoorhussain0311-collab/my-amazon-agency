@@ -151,7 +151,7 @@ $('enquiry').onsubmit=e=>{e.preventDefault();
   // 6 Launch: rocket
   const flame=mesh(new T.ConeGeometry(.3,.9,24),O,0,-1.25); flame.rotation.x=Math.PI;
   const rocket=G(cyl(.45,.45,1.5,I),mesh(new T.ConeGeometry(.45,.8,32),O,0,1.15),ball(.18,D,0,.2,.42),box(1.5,.45,.1,O,0,-.65),flame);
-  add(G(rocket,box(2.4,.15,1,D,0,-2)),t=>{const k=(t%3.5)/3.5;rocket.position.y=-.6+k*k*4;flame.scale.y=1+Math.sin(t*30)*.25});
+  add(G(rocket,box(2.4,.15,1,D,0,-2)),t=>{const k=(t%3.5)/3.5;rocket.position.y=-.6+k*k*2.8;flame.scale.y=1+Math.sin(t*30)*.25});
 
   // 7 Advertising: megaphone se signal
   const horn=mesh(new T.ConeGeometry(.8,1.6,32),O,-1.2,0); horn.rotation.z=-Math.PI/2*-1;
@@ -166,20 +166,30 @@ $('enquiry').onsubmit=e=>{e.preventDefault();
   add(G(ball(1.32,D),earth,halo,...orbit),t=>{earth.rotation.y=t*.25;
     orbit.forEach((p,i)=>{const a=t*.7+i*Math.PI/2;p.position.set(Math.cos(a)*2,-Math.sin(a)*.52,Math.sin(a)*1.9)})});
 
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, stages=[...document.querySelectorAll('.stage')];
-  function size(){r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-  addEventListener('resize',size); size();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slots=[...document.querySelectorAll('.anim')];
+  let W=0,H=0;
   (function draw(ms){
     requestAnimationFrame(draw);
-    const mid=innerHeight/2, wide=innerWidth>800;
-    const at=stages.findIndex(s=>{const b=s.getBoundingClientRect();return b.top<=mid&&b.bottom>mid});
-    const now=at>=0?at+1:(scrollY<innerHeight*.6?0:-1);
-    cv.style.opacity=now<0?0:(!wide&&now===0?.3:1);
-    scenes.forEach((s,i)=>s.g.visible=i===now);
-    if(now<0)return;
-    const g=scenes[now].g;
-    g.position.set(wide?1.8:0,wide?0:.8,0); g.scale.setScalar(wide?1:.48);
-    scenes[now].update(still?2:(ms||0)/1000);
+    if(cv.clientWidth!==W||cv.clientHeight!==H){
+      W=cv.clientWidth;H=cv.clientHeight;
+      r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.setSize(W,H,false);
+      cam.aspect=W/H;cam.updateProjectionMatrix();
+    }
+    const unit=H/(2*6.5*Math.tan(Math.PI/8)), now=(ms||0)/1000;
+    scenes.forEach((s,n)=>{
+      const slot=slots[n], b=slot.getBoundingClientRect(), head=slot.parentElement.querySelector('h1,h2').getBoundingClientRect();
+      // heading screen par aate hi animation shuru se chalti hai
+      const seen=head.top<H*.92&&b.bottom>0;
+      if(!seen)s.start=null; else if(s.start==null)s.start=now;
+      s.g.visible=seen&&b.top<H;
+      if(!s.g.visible)return;
+      // heading ke neeche se ubhar kar aati hai
+      const k=still?1:Math.min(1,(now-s.start)/.8), e=1-Math.pow(1-k,3);
+      s.g.position.set((b.left+b.width/2-W/2)/unit,(H/2-b.top-b.height/2)/unit-(1-e)*1.5,0);
+      s.g.scale.setScalar(Math.min(b.width/unit/5,b.height/unit/4.4)*(.3+.7*e));
+      s.update(still?2:now-s.start);
+    });
     r.render(scene,cam);
   })();
 })();
