@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCALEZONE</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces&family=Manrope:wght@400;700&display=swap"><link rel="stylesheet" href="style.css?v=4"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces&family=Manrope:wght@400;700&display=swap"><link rel="stylesheet" href="style.css?v=4"><style>
+/* Invoice */
+.cards >div{cursor:pointer}
+.cards .picked{background:#ff990022;border:2px solid var(--orange)}
+.pick{display:block;margin-top:1rem;text-decoration:underline}
+#invoice{background:#fff;color:#071426;padding:1.5rem;border-radius:16px;margin:2rem 0 1rem;overflow-wrap:anywhere}
+#invoice h2{margin:0;color:#071426;background:none}
+#invoice th,#invoice td{border-color:#07142630}
+#out .btn{margin:0 .5rem .8rem 0}
+@media print{body *{visibility:hidden}#invoice,#invoice *{visibility:visible}#invoice{position:absolute;top:0;left:0;width:100%;margin:0}body::after{display:none}}
+.focal b{font-size:2.2rem}
+</style>
+</head>
 <body><header><a href="index.html" class="brand"><img src="logo.jpeg" alt="">SCALEZONE</a><a class="btn" href="service.html?p=payment">Make a Payment</a></header>
 <main class="sp" id="app"></main>
 <footer class="main-footer"><a href="index.html#services">All services</a> | <a href="?p=consultation">Strategy session</a> | <a href="?p=payment">Make a Payment</a> | <a href="privacy.html">Privacy</a> | <a href="refund.html">Refunds</a> | <a href="terms.html">Terms</a></footer>
@@ -48,5 +60,54 @@ if(key==='payment'){
   $('f').elements['Service'].value=p.t;
   send($('f'),'Meeting request');
 }
-</script><script src="invoice.js?v=4"></script>
+</script><script>
+// Mentorship: choose a package -> invoice -> WhatsApp
+(function(){
+  const cards=key==='mentorship'?[...document.querySelectorAll('#app .cards>div')]:[];
+  const num=el=>el?el.textContent.replace(/\D/g,''):'';
+  cards.forEach(c=>Object.assign(c.dataset,{plan:c.firstChild.textContent.trim(),fee:num(c.querySelector('b')),reg:num(c.querySelector('s'))}));
+  if(!cards.length)return;
+  const box=document.createElement('div');
+  cards[0].parentElement.id='plans';
+  cards[0].parentElement.after(box);
+  document.querySelector('#app .btn').href='#plans';
+  const pkr=n=>'PKR '+Number(n).toLocaleString('en-US');
+  const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+
+  function choose(card){
+    cards.forEach(c=>c.classList.toggle('picked',c===card));
+    const {plan,fee,reg}=card.dataset;
+    box.innerHTML=`<h3>${plan}: ${pkr(fee)}</h3><form id="buy">
+      <label>Full name<input name="name" required></label>
+      <label>WhatsApp number<input name="phone" type="tel" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <button class="btn">Create invoice</button></form><div id="out"></div>`;
+    box.querySelector('form').onsubmit=e=>{e.preventDefault();make(Object.fromEntries(new FormData(e.target)),plan,+fee,+reg||+fee)};
+    box.scrollIntoView({behavior:'smooth'});
+  }
+
+  function make(u,plan,fee,reg){
+    const now=new Date(), no='SZ-INV-'+now.getTime().toString(36).toUpperCase();
+    const date=now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+    const rows=[['Regular fee',pkr(reg)],['Discount',pkr(reg-fee)],['Total payable',pkr(fee)]];
+    const text=['*SCALEZONE INVOICE*','Invoice: '+no,'Date: '+date,'','Name: '+u.name,'WhatsApp: '+u.phone,'Email: '+u.email,'','Program: '+plan,...rows.map(r=>r.join(': ')),'Status: Unpaid'].join('\n');
+    const out=document.getElementById('out');
+    out.innerHTML=`<div id="invoice"><h2>SCALEZONE</h2><p>Invoice <b>${no}</b><br>${date}</p>
+      <p><b>Bill to:</b> ${esc(u.name)}<br>${esc(u.phone)}<br>${esc(u.email)}</p>
+      <table><tr><th>Program</th><td>${plan}</td></tr>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}<tr><th>Status</th><td>Unpaid</td></tr></table>
+      <p>scalezonellc.com | WhatsApp +92 331 9837613</p></div>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/923319837613?text=${encodeURIComponent(text)}">Send on WhatsApp</a>
+      <button class="btn" type="button" id="print">Print / Save PDF</button>`;
+    document.getElementById('print').onclick=()=>window.print();
+    out.scrollIntoView({behavior:'smooth'});
+  }
+
+  cards.forEach(c=>{
+    c.tabIndex=0;c.setAttribute('role','button');
+    c.insertAdjacentHTML('beforeend','<span class="pick">Select this plan</span>');
+    c.onclick=()=>choose(c);
+    c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(c)}};
+  });
+})();
+</script>
 </body></html>
