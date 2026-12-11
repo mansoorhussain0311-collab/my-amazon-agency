@@ -1,68 +1,8 @@
-const serviceData = {
-            'llc': {
-                title: 'LLC & Business Formation',
-                desc: 'Professional business registration for Amazon sellers.',
-                features: ['US LLC Formation (Texas, Wyoming)', 'UK LTD Registration', 'UAE Freezone Business Setup'],
-                benefits: ['Tax Protection', 'Verified Business Identity', 'Global Bank Access']
-            },
-            'management': {
-                title: 'Full Account Management',
-                desc: 'End-to-end handling of your Amazon store.',
-                features: ['Daily Ops Monitoring', 'Inventory Management', 'PPC Optimization'],
-                benefits: ['Passive Income', 'Expert Decisions', 'Health Security']
-            },
-            'mentorship': {
-                title: '1-on-1 Mentorship',
-                desc: 'Personalized training to make you an Amazon expert.',
-                features: ['Live Zoom Sessions', 'Real-case Analysis', 'Lifetime Community Access'],
-                benefits: ['Avoid Mistakes', 'Direct Feedback', 'Accelerated Learning']
-            },
-            'hunting': {
-                title: 'Product Hunting',
-                desc: 'Finding high-demand, low-competition products.',
-                features: ['Helium10 & Jungle Scout', 'Competitor Research', 'Profit Calculation'],
-                benefits: ['High Success Rate', 'Reduced Risk', 'Scalable Ideas']
-            },
-            'approval': {
-                title: 'Brand Approval',
-                desc: 'Unlock restricted brands and categories.',
-                features: ['Soft/Hard Approvals', 'Invoice Verification', 'Wholesale Distributor Links'],
-                benefits: ['Access Top Brands', 'High Velocity', 'Market Authority']
-            },
-            'pl': {
-                title: 'Private Label',
-                desc: 'Create and launch your own brand.',
-                features: ['Sourcing', 'EBC/A+ Content', 'Launch & Rank Strategy'],
-                benefits: ['Asset Valuation', 'Zero Competition', 'Brand Control']
-            },
-            'reinstate': {
-                title: 'Account Reinstate',
-                desc: 'Recovering suspended Amazon accounts.',
-                features: ['Appeal Writing', 'Plan of Action (POA)', 'Document Verification'],
-                benefits: ['Quick Recovery', 'Expert Guidance', 'Account Safety']
-            },
-            'creation': {
-                title: 'Account Creation',
-                desc: 'Professional Amazon seller account setup.',
-                features: ['Identity Verification', 'Marketplace Selection', 'Billing Setup'],
-                benefits: ['Error-free Setup', 'Fast Approval', 'Global Expansion']
-            }
-        };
-
-        
 const $=id=>document.getElementById(id);
-const menu=$('menu'), service=$('service');
+const menu=$('menu');
 $('open').onclick=()=>menu.showModal();
 $('close').onclick=()=>menu.close();
 menu.querySelectorAll('nav a').forEach(a=>a.onclick=()=>menu.close());
-function openModal(id){
-  const d=serviceData[id], list=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-  $('body').innerHTML=`<h2>${d.title}</h2><p>${d.desc}</p><h4>Scope of Work</h4>${list(d.features)}<h4>Key Benefits</h4>${list(d.benefits)}`;
-  service.showModal();
-}
-$('shut').onclick=()=>service.close();
-service.onclick=e=>{if(e.target===service)service.close()};
-
 function calc(){
   const n=id=>Math.max(0,+$(id).value||0);
   const p=n('price'), profit=p*(1-(n('ref')+n('ads'))/100)-n('cost')-n('ship')-n('fba');
@@ -81,7 +21,7 @@ function roadmap(){
 }
 $('path').onchange=$('started').onchange=roadmap; roadmap();
 
-Object.values(serviceData).forEach(s=>$('need').add(new Option(s.title)));
+Object.values(PAGES).forEach(p=>$('need').add(new Option(p.t)));
 $('enquiry').onsubmit=e=>{e.preventDefault();
   const t=`Hello ScaleZone, I'm ${$('name').value}. I'm interested in ${$('need').value}.`;
   window.open('https://wa.me/923319837613?text='+encodeURIComponent(t),'_blank');
