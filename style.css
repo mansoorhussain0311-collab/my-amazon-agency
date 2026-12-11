@@ -158,3 +158,26 @@ figure:hover{box-shadow:0 26px 60px #ff990055}
 ::selection{background:#ff9900;color:#071426}
 @supports (animation-timeline:scroll()){body::after{content:"";position:fixed;left:0;top:0;height:3px;width:100%;z-index:10;background:var(--grad);transform-origin:left;animation:progress linear;animation-timeline:scroll()}}
 @keyframes progress{from{transform:scaleX(0)}}
+
+/* Service pages */
+html{scroll-padding-top:5.5rem}
+a.s-card{text-decoration:none}
+.sp{max-width:62rem;margin:auto;padding:7rem 5vw 4rem}
+.sp h1{font-size:clamp(2.4rem,6vw,4.5rem);max-width:18ch;animation:none}
+.sp h2{font-size:2.2rem;margin:3.5rem 0 1rem}
+.sp h3{font-size:1.5rem;margin:2rem 0 .5rem}
+.sp ul,.sp ol{padding-left:1.3rem}
+.sp form .btn{margin-top:2rem}
+textarea{display:block;width:100%;background:#0c1b3a;color:var(--ivory);border:0;border-bottom:1px solid #8a94a6;font:inherit;font-size:16px;padding:.6rem}
+.sp select,.sp input{background:#0c1b3a;padding:.6rem}
+.tw{overflow-x:auto;margin-top:2.5rem}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.8rem;border-bottom:1px solid #ffffff30}
+details{border-bottom:1px solid #ffffff30;padding:.8rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:2rem}
+.cards div{border:1px solid #ffffff30;border-radius:16px;padding:1.5rem}
+.cards b,.cards s{display:block}
+.cards b{font:2rem var(--serif);margin-top:.5rem}
+.cards .focal{border:2px solid var(--orange)}
+.focal b{font-size:2.8rem;color:var(--orange)}
+.mentor{display:block;width:min(260px,100%);border-radius:16px;margin-top:2rem}
