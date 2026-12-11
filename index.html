@@ -12,7 +12,7 @@
 </head>
 <body>
 <header><a href="#home" class="brand"><img src="logo.jpeg" alt="">SCALEZONE</a><button class="btn" id="open">Menu</button></header>
-<dialog id="menu" aria-label="Navigation"><button class="btn" id="close">Close</button><nav><a href="#home">Home</a><a href="#about">About Us</a><a href="#journey">The journey</a><a href="#services">Services</a><a href="#calculator">Profit calculator</a><a href="#roadmap">Your roadmap</a><a href="#proof">Case studies</a><a href="#team">Team</a><a href="#contact">Contact</a></nav><div class="social">
+<dialog id="menu" aria-label="Navigation"><button class="btn" id="close">Close</button><nav><a href="#home">Home</a><a href="#about">About Us</a><a href="#journey">The journey</a><a href="#services">Services</a><a href="#calculator">Profit calculator</a><a href="#roadmap">Your roadmap</a><a href="#proof">Case studies</a><a href="#team">Team</a><a href="#contact">Contact</a><a href="service.html?p=payment">Make a Payment</a></nav><div class="social">
                     <a href="https://www.facebook.com/share/1NKRNiKCAB/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
                     <a href="https://www.tiktok.com/@scale.zone1?_r=1&_t=ZS-9C7NW3KoKBt" target="_blank"><i class="fab fa-tiktok"></i></a>
                     <a href="https://youtube.com/@amzbymubeenkhan?si=RbiMjWvQet1QO92m" target="_blank"><i class="fab fa-youtube"></i></a>
@@ -46,55 +46,17 @@
             </div>
         </section>
 <div id="journey"><section class="stage"><p class="teal">Step 1 of 8</p><h2>Research</h2><div class="anim" aria-hidden="true"></div><p>Test demand, competition and margin before spending on stock.</p><ul class="tags"><li>Demand</li><li>Competition</li><li>Margin</li></ul></section><section class="stage"><p class="teal">Step 2 of 8</p><h2>Sourcing</h2><div class="anim" aria-hidden="true"></div><p>Shortlist suppliers, compare samples and terms.</p><ul class="tags"><li>Suppliers</li><li>Samples</li><li>Terms</li></ul></section><section class="stage"><p class="teal">Step 3 of 8</p><h2>Manufacturing</h2><div class="anim" aria-hidden="true"></div><p>Lock the specification and inspect production.</p><ul class="tags"><li>Specification</li><li>Inspection</li><li>Quality</li></ul></section><section class="stage"><p class="teal">Step 4 of 8</p><h2>Branding</h2><div class="anim" aria-hidden="true"></div><p>Name, packaging and a listing that look like one brand.</p><ul class="tags"><li>Name</li><li>Packaging</li><li>Listing</li></ul></section><section class="stage"><p class="teal">Step 5 of 8</p><h2>FBA shipment</h2><div class="anim" aria-hidden="true"></div><p>Prep, label and send inventory to Amazon.</p><ul class="tags"><li>Prep</li><li>Labels</li><li>Shipment</li></ul></section><section class="stage"><p class="teal">Step 6 of 8</p><h2>Amazon launch</h2><div class="anim" aria-hidden="true"></div><p>Publish the listing and watch early conversion.</p><ul class="tags"><li>Listing</li><li>Reviews</li><li>Conversion</li></ul></section><section class="stage"><p class="teal">Step 7 of 8</p><h2>Advertising</h2><div class="anim" aria-hidden="true"></div><p>Build PPC campaigns and cut wasted spend.</p><ul class="tags"><li>PPC</li><li>Keywords</li><li>Spend</li></ul></section><section class="stage"><p class="teal">Step 8 of 8</p><h2>Global expansion</h2><div class="anim" aria-hidden="true"></div><p>Take what works into new marketplaces.</p><ul class="tags"><li>New markets</li><li>Logistics</li><li>Scale</li></ul></section></div>
-<section id="services" class="light"><h2>Explore Top Services</h2><p>Click on any service to see full details</p><div class="services-grid">
-                <button type="button" class="s-card" onclick="openModal('llc')">
-                    <span class="s-name">LLC Services</span>
-                    <span class="s-sub">US, UK & UAE Registration</span>
-                    <span class="view-more">View Details</span>
-                </button>
-
-                <button type="button" class="s-card" onclick="openModal('management')">
-                    <span class="s-name">Account Manage</span>
-                    <span class="s-sub">A-Z Account Handling</span>
-                    <span class="view-more">View Details</span>
-                </button>
-
-                <button type="button" class="s-card" onclick="openModal('mentorship')">
-                    <span class="s-name">Mentorship</span>
-                    <span class="s-sub">One-on-One Training</span>
-                    <span class="view-more">View Details</span>
-                </button>
-
-                <button type="button" class="s-card" onclick="openModal('hunting')">
-                    <span class="s-name">Product Hunting</span>
-                    <span class="s-sub">Data-Driven Research</span>
-                    <span class="view-more">View Details</span>
-                </button>
-
-                <button type="button" class="s-card" onclick="openModal('approval')">
-                    <span class="s-name">Brand Approval</span>
-                    <span class="s-sub">Wholesale Approvals</span>
-                    <span class="view-more">View Details</span>
-                </button>
-
-                <button type="button" class="s-card" onclick="openModal('pl')">
-                    <span class="s-name">Private Label</span>
-                    <span class="s-sub">Launch Your Brand</span>
-                    <span class="view-more">View Details</span>
-                </button>
-                
-                <button type="button" class="s-card" onclick="openModal('reinstate')">
-                    <span class="s-name">AC Reinstate</span>
-                    <span class="s-sub">Recover Suspended AC</span>
-                    <span class="view-more">View Details</span>
-                </button>
-
-                <button type="button" class="s-card" onclick="openModal('creation')">
-                    <span class="s-name">AC Creation</span>
-                    <span class="s-sub">Professional Setup</span>
-                    <span class="view-more">View Details</span>
-                </button>
-            </div>
+<section id="services" class="light"><h2>Explore Top Services</h2><p>Choose a service to see the offer, pricing and next step</p><div class="services-grid"><a class="s-card" href="service.html?p=pl"><span class="s-name">Private Label</span><span class="s-sub">Micro and Full PL</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=wholesale"><span class="s-name">Wholesale FBA</span><span class="s-sub">Established brands</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=llc"><span class="s-name">LLC Formation</span><span class="s-sub">Register your company</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=ppc"><span class="s-name">PPC Management</span><span class="s-sub">Audits and campaigns</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=mentorship"><span class="s-name">Mentorship</span><span class="s-sub">Live group and 1-on-1</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=research"><span class="s-name">Product Research</span><span class="s-sub">Data-driven research</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=approval"><span class="s-name">Brand Approval</span><span class="s-sub">Approvals and exclusivity</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=reinstate"><span class="s-name">Account Reinstatement</span><span class="s-sub">Suspended accounts</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=creation"><span class="s-name">Account Creation</span><span class="s-sub">Professional setup</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=management"><span class="s-name">Account Management</span><span class="s-sub">End-to-end handling</span><span class="view-more">View details</span></a>
+<a class="s-card" href="service.html?p=consultation"><span class="s-name">Strategy Session</span><span class="s-sub">Free 10 minutes, eligibility applies</span><span class="view-more">View details</span></a></div>
         </section>
 <section id="calculator" class="split"><div><h2>Check the margin</h2><label>Marketplace<select id="market"><option value="USD">United States</option><option value="GBP">United Kingdom</option><option value="EUR">Germany</option><option value="CAD">Canada</option><option value="AED">United Arab Emirates</option><option value="AUD">Australia</option></select></label><div class="fields"><label>Selling price<input type="number" min="0" id="price" value="30"></label><label>Product cost<input type="number" min="0" id="cost" value="7"></label><label>Shipping and prep per unit<input type="number" min="0" id="ship" value="2"></label><label>FBA fee per unit<input type="number" min="0" id="fba" value="5"></label><label>Referral fee %<input type="number" min="0" id="ref" value="15"></label><label>Ad spend % of sales<input type="number" min="0" id="ads" value="10"></label></div></div>
 <output id="result"><span>Estimated profit per unit</span><strong id="profit"></strong><p id="margin"></p><p>Example inputs, not live Amazon fees. Changing market changes the currency only. Excludes taxes, duties, storage and returns.</p></output></section>
@@ -107,7 +69,6 @@
 <figure><img src="sami.jpeg" alt="Sami Ur Rehman"><figcaption><h3>Sami Ur Rehman</h3><p>UAE MPL Expert</p><p>Account Creation</p></figcaption></figure></div></section>
 <section id="contact"><h2>Talk to us</h2><form id="enquiry" class="narrow"><label>Your name<input id="name" required></label><label>Service<select id="need"></select></label><button class="btn">Send on WhatsApp</button></form></section>
 </main>
-<dialog id="service" aria-label="Service details"><button class="btn" id="shut">Close</button><div id="body"></div><a class="btn" href="https://wa.me/923319837613">CONSULT WITH US</a></dialog>
 <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-box about-box">
@@ -127,16 +88,16 @@
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Services</a></li>
+                    <li><a href="#services">Services</a></li><li><a href="service.html?p=payment">Make a Payment</a></li>
                 </ul>
             </div>
             <div class="footer-box links-box">
                 <h3 class="white-text">Policies</h3>
                 <div class="footer-line"></div>
                 <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Refund Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="service.html?p=privacy">Privacy Policy</a></li>
+                    <li><a href="service.html?p=refund">Refund Policy</a></li>
+                    <li><a href="service.html?p=terms">Terms & Conditions</a></li>
                 </ul>
             </div>
         </div>
@@ -144,6 +105,7 @@
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="pages.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
