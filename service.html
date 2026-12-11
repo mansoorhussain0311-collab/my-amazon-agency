@@ -23,7 +23,8 @@ function send(form,title){
     const text=[title,'Application ID: '+id,...[...d].map(([k,v])=>k+': '+v)].join('\n');
     const mail=`mailto:${MAIL}?subject=${encodeURIComponent(title+' '+id)}&body=${encodeURIComponent(text)}`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,'_blank','noopener');
-    $('done').innerHTML=`Your ID is <b>${id}</b>. Press send in WhatsApp to submit, or <a href="${mail}">send it by email</a>.`;
+    $('done').innerHTML=`Your ID is <b>${id}</b>. <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}">Send on WhatsApp</a> then press send there, or <a href="${mail}">send it by email</a>.`;
+    $('done').scrollIntoView({block:'center'});
   };
 }
 
